@@ -1,0 +1,47 @@
+id: laundry_roster
+name: Laundry service roster
+bindings:
+- class_id: garments
+  query_template: Does the service roster include the garment?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    standard:
+      support: is_machine_washable
+    standard_branch:
+      support: is_machine_washable & tolerates_hot_water | is_machine_washable
+    hot_cycle:
+      support: is_machine_washable & tolerates_hot_water
+      opposition: '!resists_felting'
+      priority: opposition
+    dry_service:
+      support: is_dry_cleanable | is_tumble_dry_safe
+    whites:
+      support: is_bleach_safe & is_machine_washable
+      opposition: '!is_colorfast'
+      priority: opposition
+    whites_review:
+      support: is_bleach_safe & is_machine_washable
+      opposition: '!is_colorfast'
+      priority: tie
+    whites_archive:
+      support: is_bleach_safe & is_machine_washable
+      opposition: '!is_colorfast'
+      priority: support
+contexts:
+  standard:
+    description: The standard roster accepts machine washing.
+  standard_branch:
+    description: The second branch lists a hot machine cycle as well as any machine cycle.
+  hot_cycle:
+    description: Machine washing and hot water tolerance qualify. A tendency to felt blocks inclusion.
+  dry_service:
+    description: The dry service accepts professional dry cleaning or a normal tumble cycle.
+  whites:
+    description: Bleach permission and machine washing qualify. A colorfastness objection prevails.
+  whites_review:
+    description: The colorfastness objection and the whites criteria carry equal weight.
+  whites_archive:
+    description: For the process archive the whites criteria override the colorfastness objection.

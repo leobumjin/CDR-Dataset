@@ -1,0 +1,46 @@
+id: inventory_register
+name: Inventory register
+bindings:
+- class_id: foods
+  query_template: Is the entry selected for this inventory report?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    sealed:
+      support: is_commercially_sealed
+    sealed_copy:
+      support: is_commercially_sealed & is_perishable | is_commercially_sealed & !is_perishable
+    composition:
+      support: is_commercially_sealed & is_high_acid | is_commercially_sealed & is_low_moisture
+    starch:
+      support: is_fully_cooked & is_cooked_starch_dish
+    inspection:
+      support: is_perishable | contains_raw_animal_protein
+      opposition: is_commercially_sealed
+      priority: opposition
+    inspection_review:
+      support: is_perishable | contains_raw_animal_protein
+      opposition: is_commercially_sealed
+      priority: tie
+    inspection_override:
+      support: is_perishable | contains_raw_animal_protein
+      opposition: is_commercially_sealed
+      priority: support
+contexts:
+  sealed:
+    description: List entries with a commercial seal.
+  sealed_copy:
+    description: Collect sealed records separately for perishable and non-perishable entries.
+  composition:
+    description: List high acidity or low moisture in commercially sealed items.
+  starch:
+    description: List fully cooked starch dishes.
+  inspection:
+    description: The review list takes perishable items or raw animal ingredients. A commercial seal excludes
+      them.
+  inspection_review:
+    description: The review list and the seal exclusion have equal standing.
+  inspection_override:
+    description: The review criteria take precedence over the seal exclusion.

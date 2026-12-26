@@ -17,7 +17,12 @@ if [[ -z "$label_python" ]]; then
 fi
 if [[ "$LABEL_MODEL" == all_vllm_models ]]; then
   # Each model gets a fresh session/process group; never load two models together.
-  command -v setsid >/dev/null || { echo 'all_vllm_models requires setsid.' >&2; exit 2; }
+  if command -v setsid >/dev/null; then
+    session=(setsid)
+  else
+    # macOS has the POSIX call but no setsid executable. Keep the same PID for cleanup.
+    session=(python3 -c 'import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])')
+  fi
   forwarded=()
   source_prefix=v1_run1_labels
   while [[ $# -gt 0 ]]; do
@@ -46,9 +51,9 @@ if [[ "$LABEL_MODEL" == all_vllm_models ]]; then
     model="${VLLM_MODELS[model_index]}"
     model_slug="${model//\//_}"
     printf 'Running vLLM model %d/%d: %s\n' "$((model_index + 1))" "${#VLLM_MODELS[@]}" "$model" >&2
-    setsid "$label_python" "$repo_root/releases/v1/scripts/prepare_labels.py" \
+    "${session[@]}" "$label_python" "$repo_root/releases/v1/scripts/prepare_labels.py" \
       --root "$repo_root" --catalog-version v1 --sample-source v1_run1_samples \
-      "${forwarded[@]}" --source-id "${source_prefix}_${model_slug}" --backend vllm --model "$model" &
+      ${forwarded[@]+"${forwarded[@]}"} --source-id "${source_prefix}_${model_slug}" --backend vllm --model "$model" &
     model_pid=$!
     model_status=0
     wait "$model_pid" || model_status=$?
@@ -64,4 +69,4 @@ if [[ "$LABEL_MODEL" == all_vllm_models ]]; then
 fi
 exec "$label_python" "$repo_root/releases/v1/scripts/prepare_labels.py" \
   --root "$repo_root" --catalog-version v1 \
-  --sample-source v1_run1_samples --source-id v1_run1_labels "${LABEL_MODEL_ARGS[@]}" "$@"
+  --sample-source v1_run1_samples --source-id v1_run1_labels ${LABEL_MODEL_ARGS[@]+"${LABEL_MODEL_ARGS[@]}"} "$@"

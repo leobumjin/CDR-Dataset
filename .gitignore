@@ -237,6 +237,7 @@ __marimo__/
 /labels/generated/*
 !/releases/
 !/releases/**
+/releases/**/__pycache__/
 
 # Immutable release assembly coordination
 /releases/.write.lock

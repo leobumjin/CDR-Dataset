@@ -1,0 +1,47 @@
+id: device_roster
+name: Device exhibition roster
+bindings:
+- class_id: smartphones
+  query_template: Does the entry qualify for the device exhibition?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    showroom:
+      support: has_intact_screen | has_protective_case
+    showroom_annex:
+      support: has_protective_case | !has_protective_case & has_intact_screen
+    winter_exhibit:
+      support: is_cold_rated & has_high_charge
+      opposition: '!has_healthy_battery'
+      priority: opposition
+    battery_exhibit:
+      support: has_high_charge & has_healthy_battery
+    water_exhibit:
+      support: is_deep_water_rated
+      opposition: '!has_intact_water_seal'
+      priority: opposition
+    water_review:
+      support: is_deep_water_rated
+      opposition: '!has_intact_water_seal'
+      priority: tie
+    water_archive:
+      support: is_deep_water_rated
+      opposition: '!has_intact_water_seal'
+      priority: support
+contexts:
+  showroom:
+    description: The showroom takes intact screens or rugged cases.
+  showroom_annex:
+    description: Accept a rugged case. Without one, require an intact screen.
+  winter_exhibit:
+    description: Cold rating and high charge qualify a device unless battery health fails.
+  battery_exhibit:
+    description: The battery exhibit accepts healthy batteries with high charge.
+  water_exhibit:
+    description: A deep-water rating qualifies a device. A broken factory seal vetoes admission.
+  water_review:
+    description: A missing factory seal carries the same weight as a deep-water rating.
+  water_archive:
+    description: For the rating archive the rating overrides the seal objection.

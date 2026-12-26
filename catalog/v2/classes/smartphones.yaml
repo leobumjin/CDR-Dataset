@@ -1,0 +1,24 @@
+id: smartphones
+name: Smartphones
+features:
+  smartphones_f_001:
+    name: is_deep_water_rated
+    description: Rated immersion depth is at least four metres.
+  smartphones_f_002:
+    name: has_intact_water_seal
+    description: The original factory water seal is intact.
+  smartphones_f_003:
+    name: has_intact_screen
+    description: The screen is intact.
+  smartphones_f_004:
+    name: has_protective_case
+    description: A rugged protective case is fitted.
+  smartphones_f_005:
+    name: is_cold_rated
+    description: The rated lower operating limit is at or below minus 20 degrees Celsius.
+  smartphones_f_006:
+    name: has_high_charge
+    description: Starting battery charge is at least 50 percent.
+  smartphones_f_007:
+    name: has_healthy_battery
+    description: Remaining battery health is at least 85 percent.

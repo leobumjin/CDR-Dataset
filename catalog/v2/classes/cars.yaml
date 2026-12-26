@@ -1,0 +1,24 @@
+id: cars
+name: Cars
+features:
+  cars_f_001:
+    name: has_long_range
+    description: Current mild-weather driving range is at least 400 km.
+  cars_f_002:
+    name: is_battery_electric
+    description: The powertrain is battery electric.
+  cars_f_003:
+    name: has_winter_tires
+    description: Winter tires are fitted.
+  cars_f_004:
+    name: has_snow_traction_drive
+    description: The vehicle has all-wheel or four-wheel drive.
+  cars_f_005:
+    name: has_high_ground_clearance
+    description: Ground clearance is at least 200 mm.
+  cars_f_006:
+    name: has_healthy_starter_battery
+    description: The 12 V starter battery is healthy.
+  cars_f_007:
+    name: is_mechanically_sound
+    description: The vehicle is mechanically sound.

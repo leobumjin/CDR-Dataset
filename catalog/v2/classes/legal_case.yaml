@@ -1,0 +1,24 @@
+id: legal_case
+name: Legal Case
+features:
+  legal_case_f_001:
+    name: caused_property_damage
+    description: The actor caused actual property damage.
+  legal_case_f_002:
+    name: intentional_damage
+    description: The actor intended to cause damage.
+  legal_case_f_003:
+    name: property_belongs_to_another
+    description: The property belongs to another person.
+  legal_case_f_004:
+    name: has_owner_consent
+    description: The owner gave valid consent for the act.
+  legal_case_f_005:
+    name: necessary_to_prevent_imminent_harm
+    description: In an emergency the act would be solely necessary to prevent the specified imminent harm.
+  legal_case_f_006:
+    name: has_lawful_authorisation
+    description: The actor holds valid official authorization.
+  legal_case_f_007:
+    name: within_official_scope
+    description: If on official duty the act would be necessary and within the authorized scope.

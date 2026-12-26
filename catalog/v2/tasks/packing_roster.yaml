@@ -1,0 +1,45 @@
+id: packing_roster
+name: Packing roster
+bindings:
+- class_id: kitchenware
+  query_template: Does this item qualify for extra packing?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    regular:
+      support: is_brittle | has_fragile_parts
+    regular_copy:
+      support: has_fragile_parts | !has_fragile_parts & is_brittle
+    stacked:
+      support: is_heavy & is_thin_walled | has_fragile_parts
+    temperature:
+      support: is_already_chipped | !is_heat_shock_resistant
+    compact:
+      support: is_brittle | is_thin_walled
+      opposition: is_small
+      priority: opposition
+    compact_review:
+      support: is_brittle | is_thin_walled
+      opposition: is_small
+      priority: tie
+    compact_override:
+      support: is_brittle | is_thin_walled
+      opposition: is_small
+      priority: support
+contexts:
+  regular:
+    description: Brittle materials or fragile parts qualify for extra packing.
+  regular_copy:
+    description: Pack entries with fragile parts, and other entries if their material is brittle.
+  stacked:
+    description: Heavy items with thin walls or fragile parts qualify.
+  temperature:
+    description: An existing chip or lack of thermal shock resistance qualifies.
+  compact:
+    description: Brittle or thin-walled items qualify. The small-item exclusion takes precedence.
+  compact_review:
+    description: The compact criteria and small-item exclusion have equal weight.
+  compact_override:
+    description: The compact criteria take precedence over the small-item exclusion.

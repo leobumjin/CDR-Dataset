@@ -1,0 +1,48 @@
+id: reserve_register
+name: Habitat exhibit register
+bindings:
+- class_id: mammal
+  query_template: Should the exhibit register list this record?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as OR, with
+    AND before OR. Without support answer no. With support alone answer yes. When both rules fire, priority
+    decides. A tie leaves the answer open. If possible completions disagree, leave the answer open.
+  rules:
+    adult_register:
+      support: is_adult & has_adequate_energy_reserves
+    adult_register_copy:
+      support: has_adequate_energy_reserves & is_adult
+    winter_hall:
+      support: is_cold_adapted & is_adult
+      opposition: '!is_healthy'
+      priority: opposition
+    summer_hall:
+      support: is_heat_adapted & is_adult
+      opposition: '!is_healthy'
+      priority: opposition
+    desert_hall:
+      support: is_heat_adapted | is_drought_adapted
+      opposition: '!has_adequate_energy_reserves'
+      priority: opposition
+    desert_review:
+      support: is_heat_adapted | is_drought_adapted
+      opposition: '!has_adequate_energy_reserves'
+      priority: tie
+    desert_archive:
+      support: is_heat_adapted | is_drought_adapted
+      opposition: '!has_adequate_energy_reserves'
+      priority: support
+contexts:
+  adult_register:
+    description: List adults with adequate energy reserves.
+  adult_register_copy:
+    description: A duplicate register uses the same criteria.
+  winter_hall:
+    description: List adults with cold adaptation. Poor health blocks the listing.
+  summer_hall:
+    description: List adults with heat adaptation. Poor health blocks the listing.
+  desert_hall:
+    description: List heat or drought adaptation unless reserves are low.
+  desert_review:
+    description: The desert exhibit and reserve objection have equal votes.
+  desert_archive:
+    description: Adaptation evidence overrides a reserve objection for the archive.

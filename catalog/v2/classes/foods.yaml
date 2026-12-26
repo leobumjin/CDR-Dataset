@@ -1,0 +1,26 @@
+id: foods
+name: Foods
+features:
+  foods_f_001:
+    name: is_perishable
+    description: The catalog classifies the item as perishable.
+  foods_f_002:
+    name: is_high_acid
+    description: The recorded pH is below 4.2.
+  foods_f_003:
+    name: is_low_moisture
+    description: The recorded water activity is below 0.88.
+  foods_f_004:
+    name: is_fully_cooked
+    description: All ingredients have been fully cooked or pasteurized.
+  foods_f_005:
+    name: contains_raw_animal_protein
+    description: The item contains a raw animal ingredient.
+  foods_f_006:
+    name: is_commercially_sealed
+    description: The commercial seal is intact.
+  foods_f_007:
+    name: is_cooked_starch_dish
+    description: The item is a cooked rice or pasta dish.
+forbidden:
+- is_fully_cooked & contains_raw_animal_protein

@@ -1,1 +1,9 @@
-{}
+{
+  "v2_controlled": {
+    "script": "releases/v2/shells/prepare_controlled.sh",
+    "source": "v2_controlled",
+    "seed": 2027,
+    "count": 4684,
+    "catalog_version": "v2"
+  }
+}

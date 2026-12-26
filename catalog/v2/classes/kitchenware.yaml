@@ -1,0 +1,24 @@
+id: kitchenware
+name: Kitchenware
+features:
+  kitchenware_f_001:
+    name: is_brittle
+    description: The material is brittle.
+  kitchenware_f_002:
+    name: is_thin_walled
+    description: The item has thin walls.
+  kitchenware_f_003:
+    name: is_heavy
+    description: The item is heavy.
+  kitchenware_f_004:
+    name: has_fragile_parts
+    description: There are fragile protruding parts.
+  kitchenware_f_005:
+    name: is_already_chipped
+    description: The item already has a chip.
+  kitchenware_f_006:
+    name: is_heat_shock_resistant
+    description: The material resists sudden temperature changes.
+  kitchenware_f_007:
+    name: is_small
+    description: The item is smaller than a hand.

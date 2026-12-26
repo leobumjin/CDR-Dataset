@@ -1,0 +1,47 @@
+id: garden_register
+name: Garden exhibit register
+bindings:
+- class_id: plant
+  query_template: Does the garden register list this record?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    general_bed:
+      support: has_established_roots & is_healthy
+    general_bed_new_tag:
+      support: is_healthy & has_established_roots & is_fern | is_healthy & has_established_roots & !is_fern
+    dry_bed:
+      support: is_succulent & has_established_roots
+      opposition: has_moist_soil
+      priority: opposition
+    shade_bed:
+      support: is_fern & is_healthy & has_moist_soil
+    leaf_display:
+      support: has_succulent_leaves | is_shrub
+      opposition: '!is_healthy'
+      priority: opposition
+    leaf_review:
+      support: has_succulent_leaves | is_shrub
+      opposition: '!is_healthy'
+      priority: tie
+    leaf_archive:
+      support: has_succulent_leaves | is_shrub
+      opposition: '!is_healthy'
+      priority: support
+contexts:
+  general_bed:
+    description: The general bed lists established healthy plants.
+  general_bed_new_tag:
+    description: Print tags for established healthy plants in the fern and non-fern sections.
+  dry_bed:
+    description: Established succulents qualify unless the root zone is moist.
+  shade_bed:
+    description: The shade exhibit lists healthy ferns with moist roots.
+  leaf_display:
+    description: Water-storing leaves or a shrub growth form qualify. Impaired health vetoes inclusion.
+  leaf_review:
+    description: The leaf display and a health objection have equal votes.
+  leaf_archive:
+    description: Display criteria override a health objection in the archive.

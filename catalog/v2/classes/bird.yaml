@@ -1,0 +1,27 @@
+id: bird
+name: Bird
+features:
+  bird_f_001:
+    name: is_large
+    description: Typical adult mass is at least 1 kg.
+  bird_f_002:
+    name: has_flight_wings
+    description: The wings are anatomically adapted to powered flight.
+  bird_f_003:
+    name: has_developed_flight_plumage
+    description: The flight feathers are fully developed.
+  bird_f_004:
+    name: has_intact_wings
+    description: Both wings are currently intact and undamaged.
+  bird_f_005:
+    name: is_rested
+    description: The bird is currently rested.
+  bird_f_006:
+    name: has_unhealed_fracture
+    description: A wing fracture has not healed.
+  bird_f_007:
+    name: has_severe_fatigue
+    description: Current fatigue is severe.
+forbidden:
+- has_intact_wings & has_unhealed_fracture
+- is_rested & has_severe_fatigue

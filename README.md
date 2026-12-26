@@ -108,18 +108,44 @@ separate local GPU runtime. No API/GPU resources are needed for --dry-run.
 Retired named catalogs and code have been removed. The historical v1 data described above and
 its publication workflow remain unchanged; new samples do not inherit its labels.
 
+## Controlled contextual reasoning
+
+The [paper experiments](docs/paper_experiments.md) add matched support withdrawals from 60
+ConceptNet paths and a separate test of generalization to held-out rule functions. The protocol
+includes two text formats, shortcut audits, paired training controls and review forms.
+
+The [matched study protocol](docs/matched_study.md) describes the private evaluation pilot.
+It compares explicit equivalence judgments against decisions on the same records in independent
+questions. The [offline kit guide](docs/study_kit.md) covers prediction format and scoring.
+
+[Catalog v2](docs/controlled_data.md) defines a separate controlled experiment across ten feature groups.
+It tests whether two records remain equivalent when a context changes, whether two policies agree
+over a specified population and whether simultaneous support and opposition can be resolved.
+The local generator produces exact rule labels, matched comparisons, counterexamples and anonymous
+chat splits. The historical v1 release and the default v1 sampler remain available.
+
+```bash
+bash releases/v2/shells/prepare_controlled.sh --dry-run
+bash releases/v2/shells/prepare_controlled.sh --source-id my_controlled_run
+python evaluation/check_controlled.py runs/controlled/my_controlled_run
+```
+
+The separate [ConceptNet evaluation pilot](docs/conceptnet_probe.md) tests whether category and
+subtype observations lead to the same decision across policies. It includes signed evidence,
+single-claim withdrawals, a documented lexical assumption and a context-insensitive baseline.
+
 ## Repository and versioning
 
 ```text
 CDR-Dataset/
 ├── src/catalog/               # Feature definitions, sample validation and release assembly
 ├── catalog/                   # Catalog definitions and documentation
-│   └── v1/                   # Versioned classes/*.yaml and tasks/*.yaml
+│   ├── v1/                   # Original feature definitions and tasks
+│   └── v2/                   # Controlled binary predicates and fictional policies
 ├── labels/                    # Anonymous sample sources and optional task labels
 ├── releases/                  # Versioned generation code and frozen releases
-│   └── v1/
-│       ├── shells/            # Experiment execution entrypoints
-│       └── scripts/           # Feature sampling and LLM task-context labeling
+│   ├── v1/                   # Feature sampling and LLM task-context labeling
+│   └── v2/                   # Controlled generation scripts and shell entrypoint
 ├── versions/
 │   ├── registry.json          # Current version registry
 │   └── v1/

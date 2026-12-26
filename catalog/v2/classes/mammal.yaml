@@ -1,0 +1,24 @@
+id: mammal
+name: Mammal
+features:
+  mammal_f_001:
+    name: is_large
+    description: Typical adult mass is at least 100 kg.
+  mammal_f_002:
+    name: is_cold_adapted
+    description: The record documents specialized adaptation to cold.
+  mammal_f_003:
+    name: is_heat_adapted
+    description: The record documents specialized adaptation to heat.
+  mammal_f_004:
+    name: is_drought_adapted
+    description: The record documents specialized adaptation to scarce water.
+  mammal_f_005:
+    name: is_adult
+    description: The subject has reached adulthood.
+  mammal_f_006:
+    name: is_healthy
+    description: Current health is unimpaired.
+  mammal_f_007:
+    name: has_adequate_energy_reserves
+    description: Current energy reserves are adequate.

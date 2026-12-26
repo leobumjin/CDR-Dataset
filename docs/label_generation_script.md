@@ -1,8 +1,8 @@
 # Versioned sample preparation and LLM labeling
 
 Catalogs are small, explicit snapshots: catalog/v1/classes/*.yaml and
-catalog/v1/tasks/*.yaml. Future changes use catalog/v2/, catalog/v3/, etc. The
-existing ten feature groups and four tasks are in v1; no future version is implied.
+catalog/v1/tasks/*.yaml. The original ten feature groups and four tasks are in v1.
+See [controlled generation](controlled_data.md) for the separate v2 catalog and runner.
 Catalog versions are independent of the historical versions/v1 publication.
 
 releases/v1/shells/ has two entrypoints for the first v1 experiment:
@@ -254,7 +254,7 @@ bash releases/v1/shells/run1_prepare_labels.sh --model all_vllm_models --source-
 ```
 
 Models in `shells/common/models.sh` run sequentially in separate Python processes.
-Each process uses a new process group/session (`setsid` is required). The launcher
+Each process uses a new session via `setsid` or the Python 3 `os.setsid()` fallback on macOS. The launcher
 waits for the model process to exit and kills any remaining workers in its group
 before starting the next model. Interrupting the launcher also cleans up the
 active process group. Models are never loaded concurrently by this launcher.

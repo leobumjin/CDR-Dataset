@@ -48,8 +48,8 @@ an absent, ungenerated judgment. The schema is independent of feature encodings.
 
 ## Versions
 
-Current definitions are in v1/classes/ and v1/tasks/. Keep future catalog changes
-in separate v2/, v3/, etc. Only v1 exists today. Choose --catalog-version explicitly
+The default v1 preserves the original tasks. [Controlled v2](../docs/controlled_data.md)
+uses binary endpoints, forbidden combinations and explicit context rules. Choose --catalog-version explicitly
 when generating or exporting; omitted selection defaults to v1, never the latest.
 Source runs freeze the selected version and record catalog_version, and label
 runs use their sample source's frozen definitions. The catalog version is separate

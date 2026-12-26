@@ -1,0 +1,46 @@
+id: flight_roster
+name: Flight exhibition roster
+bindings:
+- class_id: bird
+  query_template: Does the exhibition roster accept this entry?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as OR, with
+    AND before OR. Without support answer no. With support alone answer yes. When both rules fire, priority
+    decides. A tie leaves the answer open. If possible completions disagree, leave the answer open.
+  rules:
+    general_roster:
+      support: has_flight_wings & has_developed_flight_plumage
+    renamed_roster:
+      support: has_developed_flight_plumage & has_flight_wings
+    wing_check:
+      support: has_flight_wings & has_developed_flight_plumage
+      opposition: '!has_intact_wings | has_unhealed_fracture'
+      priority: opposition
+    rest_check:
+      support: has_flight_wings & has_developed_flight_plumage
+      opposition: has_severe_fatigue
+      priority: opposition
+    joint_review:
+      support: has_flight_wings & has_developed_flight_plumage
+      opposition: has_severe_fatigue
+      priority: tie
+    display_only:
+      support: has_flight_wings & has_developed_flight_plumage
+      opposition: has_severe_fatigue
+      priority: support
+    large_bird_display:
+      support: is_large & is_rested | has_flight_wings & is_rested
+contexts:
+  general_roster:
+    description: Include entries with flight anatomy and mature flight feathers.
+  renamed_roster:
+    description: The roster has a new heading and the admission criteria are unchanged.
+  wing_check:
+    description: The inspection desk can veto a listing for damage or an unhealed fracture.
+  rest_check:
+    description: The rest desk can stop a listing for severe fatigue.
+  joint_review:
+    description: The roster and the rest desk have equal votes on severe fatigue.
+  display_only:
+    description: For a static display the roster vote overrides a fatigue objection.
+  large_bird_display:
+    description: A separate display accepts rested birds with large size or flight anatomy.

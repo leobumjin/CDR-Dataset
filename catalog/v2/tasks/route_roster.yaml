@@ -1,0 +1,44 @@
+id: route_roster
+name: Vehicle route roster
+bindings:
+- class_id: cars
+  query_template: Is the vehicle listed for this route?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as OR, with
+    AND before OR. Without support answer no. With support alone answer yes. When both rules fire, priority
+    decides. A tie leaves the answer open. If possible completions disagree, leave the answer open.
+  rules:
+    local:
+      support: is_mechanically_sound
+    local_night:
+      support: is_mechanically_sound
+    long_route:
+      support: has_long_range & is_mechanically_sound
+    electric_show:
+      support: is_battery_electric & has_healthy_starter_battery
+    snow_route:
+      support: has_winter_tires & has_snow_traction_drive
+      opposition: '!has_high_ground_clearance | !is_mechanically_sound'
+      priority: opposition
+    snow_review:
+      support: has_winter_tires & has_snow_traction_drive
+      opposition: '!has_high_ground_clearance | !is_mechanically_sound'
+      priority: tie
+    snow_archive:
+      support: has_winter_tires & has_snow_traction_drive
+      opposition: '!has_high_ground_clearance | !is_mechanically_sound'
+      priority: support
+contexts:
+  local:
+    description: Local registration requires mechanical soundness.
+  local_night:
+    description: The local route runs at night under the daytime terms.
+  long_route:
+    description: A long route requires both range and mechanical soundness.
+  electric_show:
+    description: The electric showcase lists electric vehicles with a healthy starter battery.
+  snow_route:
+    description: Winter tires and traction qualify a vehicle. Low clearance or a mechanical issue vetoes it.
+  snow_review:
+    description: Winter qualifications and objections have equal standing.
+  snow_archive:
+    description: For the equipment archive the winter qualifications prevail over objections.

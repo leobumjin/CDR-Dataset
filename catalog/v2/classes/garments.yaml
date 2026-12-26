@@ -1,0 +1,24 @@
+id: garments
+name: Garments
+features:
+  garments_f_001:
+    name: is_machine_washable
+    description: The care label permits machine washing.
+  garments_f_002:
+    name: tolerates_hot_water
+    description: The care label permits washing at 60 degrees Celsius or higher.
+  garments_f_003:
+    name: resists_felting
+    description: The fabric resists felting.
+  garments_f_004:
+    name: is_bleach_safe
+    description: The label allows any bleach.
+  garments_f_005:
+    name: is_tumble_dry_safe
+    description: The label permits normal-temperature tumble drying.
+  garments_f_006:
+    name: is_colorfast
+    description: The wash colorfastness grade is at least four.
+  garments_f_007:
+    name: is_dry_cleanable
+    description: The label permits professional dry cleaning.

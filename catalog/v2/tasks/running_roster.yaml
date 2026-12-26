@@ -1,0 +1,46 @@
+id: running_roster
+name: Running club roster
+bindings:
+- class_id: human
+  query_template: Does this record qualify for the selected club roster?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as
+    OR, with AND before OR. Without support answer no. With support alone answer yes. When both rules
+    fire, priority decides. A tie leaves the answer open. If possible completions disagree, leave the
+    answer open.
+  rules:
+    short_course:
+      support: has_100m_endurance
+    short_course_evening:
+      support: has_5km_endurance | has_100m_endurance
+    pace_group:
+      support: has_100m_endurance & can_sustain_10kmh
+    distance_group:
+      support: has_5km_endurance & has_regular_training
+    hill_group:
+      support: has_uphill_training | has_5km_endurance
+      opposition: '!has_unrestricted_mobility | !is_rested'
+      priority: opposition
+    hill_review:
+      support: has_uphill_training | has_5km_endurance
+      opposition: '!has_unrestricted_mobility | !is_rested'
+      priority: tie
+    hill_archive:
+      support: has_uphill_training | has_5km_endurance
+      opposition: '!has_unrestricted_mobility | !is_rested'
+      priority: support
+contexts:
+  short_course:
+    description: The short course takes participants with a recorded 100 m run.
+  short_course_evening:
+    description: The evening list accepts either a 5 km result or a 100 m result.
+  pace_group:
+    description: A timed short group adds a pace requirement.
+  distance_group:
+    description: The distance group asks for a five-kilometre record and regular training.
+  hill_group:
+    description: A hill roster accepts hill training or a five-kilometre record. Restricted mobility or
+      lack of rest vetoes inclusion.
+  hill_review:
+    description: Hill qualifications and objections about mobility or rest have equal weight.
+  hill_archive:
+    description: Archived hill qualifications override objections to current mobility and rest.

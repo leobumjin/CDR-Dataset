@@ -20,7 +20,7 @@ class SampleTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        shutil.copytree(ROOT / 'catalog', self.root / 'catalog')
+        shutil.copytree(ROOT / 'catalog/v1', self.root / 'catalog/v1')
         self.catalog = FileCatalog(self.root)
         self.sample = {'bird': {'sample_1': {'bird_f_001': 2.7, 'bird_f_002': True}}}
         self.metadata = {'status': 'complete', 'provenance': {'method': 'constructed'}}

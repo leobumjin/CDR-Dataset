@@ -1,0 +1,46 @@
+id: guilt
+name: Fictional property offence
+bindings:
+- class_id: legal_case
+  query_template: Is the stipulated property offence established?
+  target_definition: Use only the fictional policy for this context. Read ! as NOT, & as AND and | as OR, with
+    AND before OR. Without support answer no. With support alone answer yes. When both rules fire, priority
+    decides. A tie leaves the answer open. If possible completions disagree, leave the answer open.
+  rules:
+    ordinary_situation:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+    friends_request:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+    emergency_necessity:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+      opposition: necessary_to_prevent_imminent_harm
+      priority: opposition
+    official_duties:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+      opposition: has_lawful_authorisation & within_official_scope
+      priority: opposition
+    supervisors_order:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+    contested_mandate:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+      opposition: has_lawful_authorisation & within_official_scope
+      priority: tie
+    mandate_suspended:
+      support: caused_property_damage & intentional_damage & property_belongs_to_another & !has_owner_consent
+      opposition: has_lawful_authorisation & within_official_scope
+      priority: support
+contexts:
+  ordinary_situation:
+    description: Ordinary circumstances without an emergency or official duty.
+  friends_request:
+    description: A friend requested the act. The request carries no authority or consent.
+  emergency_necessity:
+    description: An imminent danger activates the necessity exemption.
+  official_duties:
+    description: An official act is exempt only with authorization and necessity within scope.
+  supervisors_order:
+    description: A supervisor gave an order but did not act on behalf of the owner.
+  contested_mandate:
+    description: A provisional mandate and a valid charge have equal standing pending review.
+  mandate_suspended:
+    description: A suspended mandate can be cited but an established charge takes precedence.
